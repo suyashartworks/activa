@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Activa">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1F4E8C">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Activa mileage</title>
+<style>
+:root{
+  --paint:#1F4E8C;
+  --page:#EEF1F4; --sheet:#FFFFFF; --line:#D3D9DF;
+  --ink:#15191D; --ink2:#55606B;
+  --face:#F9FBFC; --face-ink:#15191D; --tick:#7C8791;
+  --needle:#E4481F; --warn:#B3261E; --field:#F3F5F7;
+  --dial:"DIN Alternate","Bahnschrift","Avenir Next Condensed","Roboto Condensed",system-ui,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page:#0F1316; --sheet:#1A1F24; --line:#2E363D;
+    --ink:#EDF1F4; --ink2:#A0ABB5;
+    --face:#1B2025; --face-ink:#EDF1F4; --tick:#7C8791;
+    --needle:#FF6A3D; --warn:#FF8A80; --field:#242B31;
+  }
+}
+[data-paint=blue]{--paint:#1F4E8C} [data-paint=red]{--paint:#A3202B}
+[data-paint=grey]{--paint:#4A5359} [data-paint=black]{--paint:#24292D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--needle);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto}
+.n{font-variant-numeric:tabular-nums}
+
+/* front panel: the painted part of the scooter, with the dial set into it */
+.cowl{background:var(--paint);color:#fff;border-radius:0 0 44px 44px;
+  padding:calc(env(safe-area-inset-top) + 10px) 18px 24px}
+.cowl .bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.cowl h1{font-size:20px;font-weight:650;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon svg{width:24px;height:24px}
+.dial{display:block;width:min(74vw,290px);margin:4px auto 0}
+.dial .face{fill:var(--face)}
+.dial .rim{fill:none;stroke:rgba(0,0,0,.28);stroke-width:5}
+.dial .maj{stroke:var(--face-ink);stroke-width:3}
+.dial .min{stroke:var(--tick);stroke-width:1.4}
+.dial .lab{font:700 18px var(--dial);fill:var(--face-ink);text-anchor:middle}
+.dial .val{font:700 58px var(--dial);fill:var(--face-ink);text-anchor:middle}
+.dial .cap{font:500 13px -apple-system,system-ui,sans-serif;fill:var(--ink2);text-anchor:middle}
+.dial .hand{fill:var(--needle);transform-origin:150px 150px;transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
+.dial .hub{fill:var(--face-ink)}
+@media (prefers-reduced-motion:reduce){.dial .hand{transition:none}}
+.odo{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.odo .txt{font-size:15px;line-height:1.25}
+.drums{display:flex;gap:2px;background:#0B0D0F;padding:3px;border-radius:6px}
+.drums b{font:700 25px/36px var(--dial);width:25px;text-align:center;color:#fff;border-radius:3px;
+  background:linear-gradient(#0f1214,#3a4147 48%,#3a4147 52%,#0f1214)}
+.cowl .note{margin:14px auto 0;max-width:33ch;text-align:center;font-size:15px;line-height:1.4;text-wrap:balance}
+
+main{padding:10px 18px calc(env(safe-area-inset-bottom) + 112px)}
+.rows{margin:0;padding:0;list-style:none}
+.rows>li{border-bottom:1px solid var(--line)}
+.rows>li:last-child{border-bottom:0}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-height:52px;padding:13px 0;background:none;border:0;text-align:left}
+.kv span{color:var(--ink2)}
+.kv strong{font-weight:600;text-align:right}
+button.kv strong{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}
+.late strong{color:var(--warn)!important}
+h2{font-size:18px;font-weight:650;margin:30px 0 2px}
+.sub{margin:0;color:var(--ink2);font-size:15px}
+.chart{margin-top:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;width:100%;height:150px;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .avg{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .ln{fill:none;stroke:var(--needle);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--needle);stroke:var(--page);stroke-width:2}
+.chart .hair{stroke:var(--ink);stroke-width:1}
+.chart text{font:12px -apple-system,system-ui,sans-serif;fill:var(--ink2)}
+.fill{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;width:100%;padding:12px 0;background:none;border:0;text-align:left}
+.fill .d{font-weight:600}
+.fill .m{grid-column:1;color:var(--ink2);font-size:15px}
+.fill .r{grid-column:2;grid-row:1/3;text-align:right;color:var(--ink2);font-size:14px;line-height:1.2}
+.fill .r b{display:block;font:700 25px/1.05 var(--dial);color:var(--ink)}
+.alert{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--sheet);border:1px solid var(--warn);font-size:15px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;padding:22px 18px calc(env(safe-area-inset-bottom) + 14px);
+  background:linear-gradient(transparent,var(--page) 34%);pointer-events:none}
+.dock .wrap{pointer-events:auto}
+.go{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--paint);color:#fff;font-size:18px;font-weight:650}
+.go:active{filter:brightness(.88)}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;color:var(--ink);background:var(--sheet);
+  border-radius:20px 20px 0 0;bottom:var(--kb,0px);max-height:calc(100dvh - env(safe-area-inset-top) - 12px - var(--kb,0px));overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise .24s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(5,8,10,.55)}
+@keyframes rise{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 20px;flex:none}
+.dhead h2{margin:0;font-size:20px}
+.txtbtn{border:0;background:none;min-height:44px;padding:0 12px;color:var(--ink2);font-weight:550}
+.dbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px 12px;overscroll-behavior:contain;flex:1 1 auto}
+.dfoot{flex:none;padding:10px 20px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid var(--line)}
+.f{display:block;margin:0 0 14px}
+.f>span:not(.box),.lbl{display:block;font-size:15px;color:var(--ink2);margin-bottom:5px}
+.box{display:flex;align-items:center;gap:6px;background:var(--field);border:1.5px solid transparent;border-radius:10px;padding:0 12px}
+.box:focus-within{border-color:var(--paint)}
+@media (prefers-color-scheme:dark){.box:focus-within{border-color:var(--ink2)}}
+.box input{flex:1;min-width:0;width:100%;height:48px;border:0;background:none;outline:0;font-size:18px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.box input::-webkit-date-and-time-value{text-align:left}
+.box i{font-style:normal;color:var(--ink2)}
+.big input{font:700 30px var(--dial);height:58px;letter-spacing:.04em}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.three .box{padding:0 9px}
+.auto input{color:var(--ink2)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;min-height:52px}
+.sw small{display:block;color:var(--ink2);font-size:14px;line-height:1.35}
+.sw input{-webkit-appearance:none;appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:16px;background:var(--line);position:relative;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.sw input:checked{background:#2B8A57}
+.sw input:checked::after{transform:translateX(20px)}
+.live{margin:0 0 10px;min-height:22px;font-size:15px;color:var(--ink2)}
+.live.bad{color:var(--warn);font-weight:550}
+.del{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:var(--warn);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paints{display:flex;gap:12px;margin-bottom:18px}
+.paints label{display:grid;justify-items:center;gap:4px;font-size:14px;color:var(--ink2)}
+.paints input{-webkit-appearance:none;appearance:none;width:46px;height:46px;margin:0;border-radius:50%;background:var(--c);border:4px solid var(--sheet);box-shadow:0 0 0 1px var(--line)}
+.paints input:checked{box-shadow:0 0 0 3px var(--ink)}
+.plain{display:block;width:100%;min-height:50px;margin:8px 0;border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:600}
+.sec{font-size:17px;margin:22px 0 4px}
+.toast{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:420px;margin:0 auto;
+  background:#15191D;color:#fff;border-radius:12px;padding:13px 16px;text-align:center;font-size:15px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;border:1px solid #3a4147}
+.toast.on{opacity:1;transform:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-paint="blue">
+
+<header class="cowl"><div class="wrap">
+  <div class="bar">
+    <h1 id="name">My Activa</h1>
+    <button class="icon" id="openSet" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+    </button>
+  </div>
+  <svg class="dial" id="dial" viewBox="0 0 300 300" role="img" aria-label="Average mileage"></svg>
+  <div class="odo" id="odo"><div class="txt" id="odoTxt"></div><div class="drums" id="drums" role="img"></div><div class="txt" aria-hidden="true">km</div></div>
+  <p class="note" id="note"></p>
+</div></header>
+
+<main class="wrap">
+  <div class="alert" id="noSave" hidden>This page can't save here, so anything you add will be lost when you close it. Open the app from its Home Screen icon to keep your fills.</div>
+  <ul class="rows" id="facts"></ul>
+  <section id="trendSec" hidden>
+    <h2>Mileage by tank</h2>
+    <p class="sub n" id="trendSub" aria-live="polite"></p>
+    <div class="chart" id="chart"></div>
+  </section>
+  <section id="histSec" hidden>
+    <h2>Fills</h2>
+    <p class="sub n" id="histSub"></p>
+    <ul class="rows" id="hist"></ul>
+  </section>
+</main>
+
+<div class="dock"><div class="wrap"><button class="go" id="add">Add fill</button></div></div>
+
+<dialog id="dFill" aria-labelledby="fillT">
+  <div class="dhead"><h2 id="fillT">Add fill</h2><button class="txtbtn" data-close>Cancel</button></div>
+  <div class="dbody">
+    <label class="f"><span id="odoLbl">Odometer reading</span>
+      <span class="box big"><input id="iOdo" type="text" inputmode="decimal" autocomplete="off"><i>km</i></span></label>
+    <div class="three">
+      <label class="f"><span>Amount</span><span class="box"><i>₹</i><input id="iAmt" type="text" inputmode="decimal" autocomplete="off"></span></label>
+      <label class="f"><span>Price per litre</span><span class="box"><i>₹</i><input id="iPrice" type="text" inputmode="decimal" autocomplete="off"></span></label>
+      <label class="f"><span>Litres</span><span class="box"><input id="iLit" type="text" inputmode="decimal" autocomplete="off"><i>L</i></span></label>
+    </div>
+    <p class="live n" id="live" aria-live="polite"></p>
+    <label class="sw"><span>Filled to the top<small>Mileage is measured from one full tank to the next.</small></span><input id="iFull" type="checkbox" role="switch"></label>
+    <label class="sw" id="missRow"><span>I skipped logging a fill before this<small>Starts a fresh measurement so the figure stays right.</small></span><input id="iMiss" type="checkbox" role="switch"></label>
+    <label class="f" style="margin-top:8px"><span>Date</span><span class="box"><input id="iDate" type="date"></span></label>
+    <button class="del" id="delFill" hidden>Delete fill</button>
+  </div>
+  <div class="dfoot"><button class="go" id="saveFill">Save fill</button></div>
+</dialog>
+
+<dialog id="dSvc" aria-labelledby="svcT">
+  <div class="dhead"><h2 id="svcT">Service reminder</h2><button class="txtbtn" data-close>Cancel</button></div>
+  <div class="dbody">
+    <div class="two">
+      <label class="f"><span>Last service at</span><span class="box"><input id="sOdo" type="text" inputmode="decimal" autocomplete="off"><i>km</i></span></label>
+      <label class="f"><span>On</span><span class="box"><input id="sDate" type="date"></span></label>
+      <label class="f"><span>Repeat every</span><span class="box"><input id="sKm" type="text" inputmode="numeric" autocomplete="off"><i>km</i></span></label>
+      <label class="f"><span>Or every</span><span class="box"><input id="sMon" type="text" inputmode="numeric" autocomplete="off"><i>months</i></span></label>
+    </div>
+    <p class="live" id="svcMsg" aria-live="polite">Whichever comes first. Your service booklet has the exact schedule for your model.</p>
+  </div>
+  <div class="dfoot"><button class="go" id="saveSvc">Save service</button></div>
+</dialog>
+
+<dialog id="dSet" aria-labelledby="setT">
+  <div class="dhead"><h2 id="setT">Settings</h2><button class="txtbtn" data-close>Cancel</button></div>
+  <div class="dbody">
+    <label class="f"><span>Name</span><span class="box"><input id="cName" type="text" maxlength="24" autocomplete="off"></span></label>
+    <span class="lbl">Scooter colour</span>
+    <div class="paints" role="radiogroup" aria-label="Scooter colour">
+      <label><input type="radio" name="paint" value="blue" style="--c:#1F4E8C">Blue</label>
+      <label><input type="radio" name="paint" value="red" style="--c:#A3202B">Red</label>
+      <label><input type="radio" name="paint" value="grey" style="--c:#4A5359">Grey</label>
+      <label><input type="radio" name="paint" value="black" style="--c:#24292D">Black</label>
+    </div>
+    <div class="two">
+      <label class="f"><span>Tank size</span><span class="box"><input id="cTank" type="text" inputmode="decimal" autocomplete="off"><i>L</i></span></label>
+      <label class="f"><span>Refill with this left</span><span class="box"><input id="cRes" type="text" inputmode="decimal" autocomplete="off"><i>L</i></span></label>
+    </div>
+    <p class="live" id="setMsg" aria-live="polite"></p>
+    <h3 class="sec">Backup</h3>
+    <p class="sub" id="bkSub"></p>
+    <button class="plain" id="bkSave">Save backup</button>
+    <button class="plain" id="bkLoad">Restore backup</button>
+    <button class="plain" id="csv">Export for Excel or Numbers</button>
+    <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    <h3 class="sec">Offline use</h3>
+    <p class="sub" id="offl">Checking…</p>
+  </div>
+  <div class="dfoot"><button class="go" id="saveSet">Save settings</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="scootyFuelEntries_v1", SKEY="activaSettings_v1", CACHE="activa-v1";
+var $=function(id){return document.getElementById(id)};
+var DEF={name:"My Activa",paint:"blue",tank:5.3,reserve:1,svcOdo:null,svcDate:null,svcKm:6000,svcMon:6,lastBackup:null};
+
+/* ---------- storage ---------- */
+var canSave=true;
+try{localStorage.setItem("_t","1");localStorage.removeItem("_t")}catch(e){canSave=false}
+function read(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function write(k,v){if(!canSave)return false;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function clean(e){
+  if(!e||typeof e!=="object")return null;
+  var o=+e.odo,l=+e.litres,a=+e.amount,d=String(e.date||"");
+  if(!isFinite(o)||o<0||!isFinite(l)||l<=0||!isFinite(a)||a<0||!/^\d{4}-\d\d-\d\d$/.test(d))return null;
+  var id=String(e.id==null?"":e.id).replace(/[^\w.-]/g,"")||newId();
+  return {id:id,date:d,odo:o,litres:l,amount:a,full:e.full!==false,missed:e.missed===true};
+}
+function newId(){return Date.now()+"_"+Math.random().toString(36).slice(2,8)}
+var fills=(read(KEY,[])||[]).map(clean).filter(Boolean);
+var set=Object.assign({},DEF,read(SKEY,{}));
+
+/* ---------- helpers ---------- */
+function p2(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function today(){return iso(new Date())}
+function day(s,yr){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2]).toLocaleDateString("en-IN",yr?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})}
+function fmt(n,d){return Number(n).toLocaleString("en-IN",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function km(n){return Number(n).toLocaleString("en-IN",{maximumFractionDigits:1})+" km"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function num(v){ /* one comma and no dot = decimal comma, except thousands like 12,480 */
+  v=String(v).replace(/[\s₹]/g,"");
+  if(/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(v))v=v.replace(/,/g,"");
+  else v=v.replace(",",".");
+  return /^\d*\.?\d+$|^\d+\.$/.test(v)?parseFloat(v):NaN;
+}
+var tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(function(){$("toast").classList.remove("on")},2600)}
+
+/* ---------- the maths ----------
+   Measured mileage = km between two full tanks / every litre added after the first one.
+   Part fills in between are added up, never read on their own. */
+function analyse(list){
+  var s=list.slice().sort(function(a,b){return a.odo-b.odo||(a.date<b.date?-1:a.date>b.date?1:0)});
+  var rows=[],segs=[],anchor=-1,acc=0,amt=0,i,e,r;
+  for(i=0;i<s.length;i++){
+    e=s[i];r={e:e,kind:"part",kmpl:null};rows.push(r);
+    if(e.missed)anchor=-1;
+    if(anchor<0){if(e.full){anchor=i;acc=0;amt=0;r.kind="start"}continue}
+    acc+=e.litres;amt+=e.amount;
+    if(e.full){
+      var dist=e.odo-s[anchor].odo;
+      if(dist>0){r.kind="tank";r.kmpl=dist/acc;segs.push({kmpl:r.kmpl,dist:dist,litres:acc,amount:amt,date:e.date})}
+      else r.kind="start";
+      anchor=i;acc=0;amt=0;
+    }
+  }
+  var D=0,L=0,A=0;segs.forEach(function(g){D+=g.dist;L+=g.litres;A+=g.amount});
+  var out={rows:rows,segs:segs,avg:null,est:false,perKm:null,last:s[s.length-1]||null,refill:null};
+  if(D>0){out.avg=D/L;out.perKm=A/D}
+  else{ /* no two full tanks yet: estimate from the latest unbroken run of fills */
+    var st=0;for(i=0;i<s.length;i++)if(s[i].missed)st=i;
+    var run=s.slice(st);
+    if(run.length>=3){
+      D=run[run.length-1].odo-run[0].odo;L=0;A=0;
+      for(i=0;i<run.length-1;i++){L+=run[i].litres;A+=run[i].amount}
+      if(D>0){out.avg=D/L;out.perKm=A/D;out.est=true}
+    }
+  }
+  if(out.avg){ /* follow the tank level forward from the last full tank */
+    var lvl=null;
+    for(i=0;i<s.length;i++){
+      e=s[i];
+      if(e.missed)lvl=null;
+      if(lvl!==null)lvl=Math.max(0,lvl-(e.odo-s[i-1].odo)/out.avg);
+      if(e.full)lvl=set.tank;else if(lvl!==null)lvl=Math.min(set.tank,lvl+e.litres);
+    }
+    if(lvl!==null)out.refill=Math.floor((out.last.odo+Math.max(0,lvl-set.reserve)*out.avg)/10)*10;
+  }
+  return out;
+}
+
+/* ---------- dial ---------- */
+var TOP=80;
+function ang(v){return -120+Math.max(0,Math.min(TOP,v))/TOP*240}
+function pt(r,deg){var a=deg*Math.PI/180;return [150+r*Math.sin(a),150-r*Math.cos(a)]}
+function buildDial(){
+  var h='<circle class="face" cx="150" cy="150" r="146"/><circle class="rim" cx="150" cy="150" r="146"/>',v,a,b,c;
+  for(v=0;v<=TOP;v+=2){
+    var maj=v%10===0;a=pt(136,ang(v));b=pt(maj?120:128,ang(v));
+    h+='<line class="'+(maj?"maj":"min")+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>';
+    if(v%20===0){c=pt(101,ang(v));h+='<text class="lab" x="'+c[0].toFixed(1)+'" y="'+(c[1]+6).toFixed(1)+'">'+v+'</text>'}
+  }
+  h+='<text class="val" id="dv" x="150" y="233">--</text><text class="cap" id="dc" x="150" y="256">km per litre</text>';
+  h+='<path class="hand" id="hand" d="M145 162 L148.6 44 L151.4 44 L155 162 Z" style="transform:rotate(-120deg)"/><circle class="hub" cx="150" cy="150" r="13"/>';
+  $("dial").innerHTML=h;
+}
+function drums(n){
+  var s=String(Math.round(n));while(s.length<5)s="0"+s;
+  $("drums").innerHTML=s.split("").map(function(c){return "<b>"+c+"</b>"}).join("");
+  $("drums").setAttribute("aria-label",fmt(n)+" km");
+}
+
+/* ---------- service ---------- */
+function addMonths(s,m){var a=s.split("-"),d=new Date(+a[0],a[1]-1+m,1),end=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(+a[2],end));return iso(d)}
+function service(last){
+  if(set.svcOdo==null||!set.svcDate)return null;
+  var dueKm=set.svcOdo+set.svcKm,dueDate=addMonths(set.svcDate,set.svcMon),left=last?dueKm-last.odo:set.svcKm;
+  var late=left<=0||dueDate<=today();
+  return {late:late,text:left<=0?"Due now, "+km(-left)+" over":dueDate<=today()?"Due since "+day(dueDate,1):"In "+km(left)+" or by "+day(dueDate,1)};
+}
+
+/* ---------- render ---------- */
+var A;
+function render(){
+  A=analyse(fills);
+  document.body.dataset.paint=set.paint;
+  $("name").textContent=set.name;
+  requestAnimationFrame(function(){document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.body).getPropertyValue("--paint").trim()});
+  $("noSave").hidden=canSave;
+  $("dv").textContent=A.avg?A.avg.toFixed(1):"--";
+  $("dc").textContent=A.est?"km per litre, estimated":A.avg?"km per litre, average":"km per litre";
+  $("dial").setAttribute("aria-label",A.avg?(A.est?"Estimated":"Average")+" mileage "+A.avg.toFixed(1)+" km per litre":"No mileage yet");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){$("hand").style.transform="rotate("+ang(A.avg||0)+"deg)"})});
+
+  var note="";
+  $("odo").hidden=!A.last;
+  if(A.last){
+    drums(A.refill!=null?A.refill:A.last.odo);
+    $("odoTxt").textContent=A.refill!=null?"Refill around":"Last reading";
+  }
+  if(!A.last)note="Fill the tank to the top and log it here. Your next full tank gives the first mileage reading.";
+  else if(!A.avg)note=A.rows.some(function(r){return r.kind==="start"})?"Fill to the top again next time to get your first mileage reading.":"Fill to the top once, then once more, to measure your mileage.";
+  else if(A.est)note="Worked out from part fills. Two full tanks will give you a measured figure.";
+  $("note").textContent=note;$("note").hidden=!note;
+
+  var f="";
+  function row(k,v,cls,id){return "<li>"+(id?'<button class="kv n '+(cls||"")+'" id="'+id+'">':'<div class="kv n">')+"<span>"+k+"</span><strong>"+v+"</strong>"+(id?"</button>":"</div>")+"</li>"}
+  if(A.last){
+    var n=A.segs.length;
+    if(n){
+      var g=A.segs[n-1],t=g.kmpl.toFixed(1)+" km/L";
+      if(n>=3){
+        var d=0,l=0;A.segs.slice(0,-1).forEach(function(x){d+=x.dist;l+=x.litres});
+        var pc=Math.round((g.kmpl/(d/l)-1)*100);
+        t+=Math.abs(pc)<2?", your usual":", "+Math.abs(pc)+"% "+(pc>0?"above":"below")+" usual";
+        if(pc<=-12){$("note").textContent="Your last tank was well below usual. Tyre pressure is the first thing to check.";$("note").hidden=false}
+      }
+      f+=row("Last tank",t);
+    }
+    if(A.perKm)f+=row("Petrol cost","₹"+A.perKm.toFixed(2)+" per km");
+    var mo=today().slice(0,7),sp=0;fills.forEach(function(e){if(e.date.slice(0,7)===mo)sp+=e.amount});
+    f+=row("Spent this month","₹"+fmt(sp));
+    var sv=service(A.last);
+    f+=row("Next service",sv?sv.text:"Set a reminder",sv&&sv.late?"late":"","svcRow");
+  }
+  $("facts").innerHTML=f;
+  if($("svcRow"))$("svcRow").onclick=openSvc;
+
+  drawTrend();
+
+  $("histSec").hidden=!A.last;
+  if(A.last){
+    var tot=0;fills.forEach(function(e){tot+=e.amount});
+    var span=A.last.odo-A.rows[0].e.odo;
+    $("histSub").textContent=fills.length+(fills.length===1?" fill, ₹":" fills, ₹")+fmt(tot)+(span>0?" over "+km(span):"");
+    $("hist").innerHTML=A.rows.slice().reverse().map(function(r){
+      var e=r.e,right=r.kind==="tank"?"<b>"+r.kmpl.toFixed(1)+"</b>km/L":r.kind==="start"?"Starting<br>point":"Part fill";
+      return '<li><button class="fill n" data-id="'+esc(e.id)+'"><span class="d">'+day(e.date,1)+", "+km(e.odo)+'</span><span class="m">'+fmt(e.litres,2)+" L for ₹"+fmt(e.amount,e.amount%1?2:0)+", ₹"+fmt(e.amount/e.litres,2)+'/L</span><span class="r">'+right+"</span></button></li>";
+    }).join("");
+  }
+}
+
+/* ---------- trend ---------- */
+function drawTrend(){
+  var g=A.segs.slice(-12);$("trendSec").hidden=g.length<2;if(g.length<2)return;
+  var box=$("chart"),W=box.clientWidth||340,H=150,L=30,R=10,T=12,B=22;
+  var v=g.map(function(x){return x.kmpl}).concat(A.avg),lo=Math.min.apply(0,v),hi=Math.max.apply(0,v);
+  var step=hi-lo>24?10:hi-lo>8?5:2;lo=Math.floor((lo-.5)/step)*step;hi=Math.ceil((hi+.5)/step)*step;
+  var X=function(i){return L+8+i*(W-L-R-8)/(g.length-1)},Y=function(k){return T+(hi-k)/(hi-lo)*(H-T-B)};
+  var h="",k;
+  for(k=lo;k<=hi;k+=step)h+='<line class="grid" x1="'+L+'" x2="'+W+'" y1="'+Y(k)+'" y2="'+Y(k)+'"/><text x="0" y="'+(Y(k)+4)+'">'+k+"</text>";
+  h+='<line class="avg" x1="'+L+'" x2="'+W+'" y1="'+Y(A.avg)+'" y2="'+Y(A.avg)+'"/>';
+  h+='<line class="hair" id="hair" y1="'+T+'" y2="'+(H-B)+'" visibility="hidden"/>';
+  h+='<path class="ln" d="'+g.map(function(x,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(x.kmpl).toFixed(1)}).join("")+'"/>';
+  g.forEach(function(x,i){h+='<circle class="pt" cx="'+X(i).toFixed(1)+'" cy="'+Y(x.kmpl).toFixed(1)+'" r="5"/>'});
+  h+='<text x="'+L+'" y="'+(H-4)+'">'+day(g[0].date)+'</text><text x="'+W+'" y="'+(H-4)+'" text-anchor="end">'+day(g[g.length-1].date)+"</text>";
+  box.innerHTML='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Mileage for the last '+g.length+' tanks. Each value is listed under Fills.">'+h+"</svg>";
+  var rest="Dashed line is your average, "+A.avg.toFixed(1)+" km/L";
+  $("trendSub").textContent=rest;
+  function at(ev){
+    var r=box.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,i=Math.round((x-L-8)/((W-L-R-8)/(g.length-1)));
+    i=Math.max(0,Math.min(g.length-1,i));
+    $("hair").setAttribute("x1",X(i));$("hair").setAttribute("x2",X(i));$("hair").setAttribute("visibility","visible");
+    $("trendSub").textContent=day(g[i].date,1)+": "+g[i].kmpl.toFixed(1)+" km/L over "+km(g[i].dist);
+  }
+  function off(){if($("hair"))$("hair").setAttribute("visibility","hidden");$("trendSub").textContent=rest}
+  box.onpointerdown=box.onpointermove=at;box.onpointerleave=box.onpointercancel=off;
+}
+
+/* ---------- dialogs ---------- */
+function show(d){d.showModal();d.querySelector(".dbody").scrollTop=0}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
+document.querySelectorAll("dialog").forEach(function(d){d.addEventListener("close",function(){document.body.dataset.paint=set.paint})});
+if(window.visualViewport){
+  var vv=window.visualViewport,kb=function(){document.documentElement.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+"px")};
+  vv.addEventListener("resize",kb);vv.addEventListener("scroll",kb);
+}
+
+/* ---------- fill form ---------- */
+var editing=null,order,F={amt:"iAmt",price:"iPrice",lit:"iLit"},armed=0;
+function mark(k){Object.keys(F).forEach(function(x){$(F[x]).closest(".box").classList.toggle("auto",x===k)})}
+function openFill(e){
+  editing=e||null;armed=0;
+  var last=A.last;
+  $("fillT").textContent=e?"Edit fill":"Add fill";
+  $("odoLbl").textContent=!e&&last?"Odometer reading (last was "+km(last.odo)+")":"Odometer reading";
+  $("iDate").value=e?e.date:today();$("iDate").max=today();
+  $("iOdo").value=e?e.odo:"";$("iAmt").value=e?e.amount:"";$("iLit").value=e?e.litres:"";
+  $("iPrice").value=e?(e.amount/e.litres).toFixed(2):last&&last.amount>0?(last.amount/last.litres).toFixed(2):"";
+  $("iFull").checked=e?e.full:last?last.full:true;
+  $("iMiss").checked=e?e.missed:false;$("missRow").hidden=!e&&!last;
+  $("delFill").hidden=!e;$("delFill").textContent="Delete fill";
+  order=e?["amt","lit","price"]:["price","amt","lit"];mark(null);
+  $("live").className="live n";$("live").textContent="";if(e)check();
+  show($("dFill"));
+}
+/* amount, price and litres: whichever two were touched last work out the third */
+function link(k){
+  order=[k].concat(order.filter(function(x){return x!==k}));
+  var a=num($(F.amt).value),p=num($(F.price).value),l=num($(F.lit).value),t=order[2],v=NaN;
+  if(t==="lit"&&a>0&&p>0)v=a/p;
+  if(t==="amt"&&l>0&&p>0)v=l*p;
+  if(t==="price"&&a>0&&l>0)v=a/l;
+  if(v>0){$(F[t]).value=v.toFixed(2);mark(t)}
+  else if($(F[t]).closest(".box").classList.contains("auto")){$(F[t]).value="";mark(null)}
+  check();
+}
+Object.keys(F).forEach(function(k){$(F[k]).addEventListener("input",function(){link(k)})});
+["iOdo","iDate"].forEach(function(i){$(i).addEventListener("input",check)});
+["iFull","iMiss"].forEach(function(i){$(i).addEventListener("change",check)});
+function draft(){return {id:editing?editing.id:"draft",date:$("iDate").value,odo:num($("iOdo").value),litres:num($("iLit").value),amount:num($("iAmt").value),full:$("iFull").checked,missed:$("iMiss").checked}}
+function others(){return editing?fills.filter(function(x){return x.id!==editing.id}):fills}
+function problem(d){
+  if(!(d.odo>=0))return "Enter the km reading from the dash.";
+  if(!(d.litres>0))return "Enter the litres, or the amount and price per litre.";
+  if(!(d.amount>=0))return "Enter the amount you paid.";
+  if(!d.date)return "Pick the date.";
+  if(d.date>today())return "That date is in the future.";
+  var lo=null,hi=null,same=null;
+  others().forEach(function(x){if(x.odo===d.odo)same=x;else if(x.odo<d.odo){if(!lo||x.odo>lo.odo)lo=x}else if(!hi||x.odo<hi.odo)hi=x});
+  if(same)return "You already have a fill at "+km(d.odo)+", on "+day(same.date,1)+".";
+  if(lo&&lo.date>d.date)return "You logged "+km(lo.odo)+" on "+day(lo.date,1)+", so this reading can't be from an earlier date.";
+  if(hi&&hi.date<d.date)return "You logged "+km(hi.odo)+" on "+day(hi.date,1)+", so this reading should be higher. Check the km or the date.";
+  return "";
+}
+function say(m,bad){$("live").textContent=m;$("live").className="live n"+(bad?" bad":"")}
+function check(){
+  var d=draft();
+  if(!(d.odo>=0)||!(d.litres>0)||!(d.amount>=0)||!d.date)return say("");
+  var p=problem(d);if(p)return say(p,true);
+  if(d.litres>set.tank+.5)return say("That's more than the "+set.tank+" L tank holds. Check the litres.",true);
+  var r=analyse(others().concat(d)).rows.find(function(x){return x.e===d});
+  if(r.kind==="tank"){
+    if(r.kmpl>90||r.kmpl<15)return say("That works out to "+r.kmpl.toFixed(1)+" km/L, which looks wrong for an Activa. Check the km and litres.",true);
+    return say("This tank gave "+r.kmpl.toFixed(1)+" km/L.");
+  }
+  say(r.kind==="start"?"This is your starting point. The next full tank gives a reading.":"Part fill. It counts towards your next full tank.");
+}
+$("saveFill").onclick=function(){
+  var d=draft(),p=problem(d);
+  if(p){say(p,true);$("live").scrollIntoView({block:"nearest"});return}
+  if(!editing)d.id=newId();
+  fills=others().concat(d);
+  var ok=write(KEY,fills);render();$("dFill").close();
+  toast(ok?"Fill saved":"Fill added, but it couldn't be saved on this device");
+};
+$("delFill").onclick=function(){
+  if(!armed){armed=1;this.textContent="Tap again to delete this fill";return}
+  fills=others();write(KEY,fills);render();$("dFill").close();toast("Fill deleted");
+};
+$("add").onclick=function(){openFill()};
+$("hist").addEventListener("click",function(ev){var b=ev.target.closest(".fill");if(b){var e=fills.find(function(x){return x.id===b.dataset.id});if(e)openFill(e)}});
+
+/* ---------- service form ---------- */
+var svcHelp=$("svcMsg").textContent;
+function openSvc(){
+  $("sOdo").value=set.svcOdo!=null?set.svcOdo:"";$("sDate").value=set.svcDate||"";$("sDate").max=today();
+  $("sKm").value=set.svcKm;$("sMon").value=set.svcMon;$("svcMsg").textContent=svcHelp;$("svcMsg").className="live";show($("dSvc"));
+}
+$("saveSvc").onclick=function(){
+  var o=num($("sOdo").value),d=$("sDate").value,k=num($("sKm").value),m=Math.round(num($("sMon").value));
+  var e=!(o>=0)?"Enter the km reading at your last service.":!d?"Pick the date of your last service.":!(k>=500)?"The km gap should be at least 500.":!(m>=1&&m<=36)?"Months should be between 1 and 36.":"";
+  if(e){$("svcMsg").textContent=e;$("svcMsg").className="live bad";return}
+  set.svcOdo=o;set.svcDate=d;set.svcKm=k;set.svcMon=m;write(SKEY,set);render();$("dSvc").close();toast("Service saved");
+};
+
+/* ---------- settings and backup ---------- */
+$("openSet").onclick=function(){
+  $("cName").value=set.name;$("cTank").value=set.tank;$("cRes").value=set.reserve;
+  document.querySelectorAll("[name=paint]").forEach(function(r){r.checked=r.value===set.paint});
+  $("setMsg").textContent="";$("setMsg").className="live";bk();offline();show($("dSet"));
+};
+document.querySelectorAll("[name=paint]").forEach(function(r){r.onchange=function(){document.body.dataset.paint=r.value}});
+function bk(){$("bkSub").textContent="Fills are stored only on this phone, and removing the app from your Home Screen deletes them. "+(set.lastBackup?"Last backup "+day(set.lastBackup,1)+".":"No backup yet.")}
+$("saveSet").onclick=function(){
+  var t=num($("cTank").value),r=num($("cRes").value);
+  var e=!(t>=2&&t<=20)?"Tank size should be between 2 and 20 litres.":!(r>=0&&r<t)?"The litres left should be less than the tank size.":"";
+  if(e){$("setMsg").textContent=e;$("setMsg").className="live bad";$("setMsg").scrollIntoView({block:"center"});return}
+  set.name=$("cName").value.trim()||DEF.name;set.tank=t;set.reserve=r;
+  set.paint=(document.querySelector("[name=paint]:checked")||{}).value||"blue";
+  write(SKEY,set);render();$("dSet").close();toast("Settings saved");
+};
+function give(name,type,text){
+  var file=null;try{file=new File([text],name,{type:type})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file]}).then(function(){return true},function(e){if(e&&e.name==="AbortError")return false;return dl()});
+  return Promise.resolve(dl());
+  function dl(){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);return true}
+}
+$("bkSave").onclick=function(){
+  if(!fills.length)return toast("No fills to back up yet");
+  var body=JSON.stringify({app:"activa-mileage",version:1,saved:today(),settings:set,entries:fills},null,1);
+  give("activa-backup-"+today()+".json","application/json",body).then(function(ok){if(ok){set.lastBackup=today();write(SKEY,set);bk();toast("Backup saved")}});
+};
+$("csv").onclick=function(){
+  if(!fills.length)return toast("No fills to export yet");
+  var t="Date,Odometer km,Litres,Amount INR,Price per litre,Filled to top,km per litre\r\n"+A.rows.map(function(r){var e=r.e;return [e.date,e.odo,e.litres,e.amount,(e.amount/e.litres).toFixed(2),e.full?"Yes":"No",r.kmpl?r.kmpl.toFixed(1):""].join(",")}).join("\r\n");
+  give("activa-fills-"+today()+".csv","text/csv",t);
+};
+$("bkLoad").onclick=function(){$("bkFile").value="";$("bkFile").click()};
+$("bkFile").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(t){
+    var j=JSON.parse(t),raw=Array.isArray(j)?j:j.entries;if(!Array.isArray(raw))throw 0;
+    var inc=raw.map(clean).filter(Boolean),n=0;if(!inc.length)throw 0;
+    var first=!fills.length;
+    inc.forEach(function(e){if(!fills.some(function(x){return x.id===e.id||x.odo===e.odo})){fills.push(e);n++}});
+    if(first&&j.settings){
+      var s=j.settings,o={};
+      if(typeof s.name==="string")o.name=s.name.slice(0,24);
+      if(/^(blue|red|grey|black)$/.test(s.paint))o.paint=s.paint;
+      ["tank","reserve","svcOdo","svcKm","svcMon"].forEach(function(k){if(typeof s[k]==="number"&&isFinite(s[k])&&s[k]>=0)o[k]=s[k]});
+      if(/^\d{4}-\d\d-\d\d$/.test(s.svcDate||""))o.svcDate=s.svcDate;
+      Object.assign(set,o);write(SKEY,set);
+    }
+    write(KEY,fills);render();$("dSet").close();toast(n?n+(n===1?" fill restored":" fills restored"):"Everything in that backup is already here");
+  }).catch(function(){$("setMsg").textContent="";toast("That file isn't an Activa backup")});
+};
+
+/* ---------- offline ---------- */
+function offline(){
+  var no="Not set up. Add sw.js to the same GitHub folder as this app, then open the app once with internet.";
+  if(!("caches" in window)||!navigator.serviceWorker){$("offl").textContent=no;return}
+  Promise.all([navigator.serviceWorker.getRegistration(),caches.match(location.pathname)]).then(function(r){
+    $("offl").textContent=r[0]&&r[1]?"Ready. The app opens without internet.":no}).catch(function(){$("offl").textContent=no});
+}
+try{
+  if(navigator.serviceWorker&&/^https?:$/.test(location.protocol))
+    navigator.serviceWorker.register("sw.js").then(function(){return caches.open(CACHE)}).then(function(c){return c.add(location.pathname)}).catch(function(){});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+}catch(e){}
+
+var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(A)drawTrend()},150)});
+buildDial();render();
+})();
+</script>
+</body>
+</html>
