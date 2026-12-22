@@ -116,6 +116,7 @@ dialog::backdrop{background:rgba(5,8,10,.55)}
 @media (prefers-color-scheme:dark){.box:focus-within{border-color:var(--ink2)}}
 .box input{flex:1;min-width:0;width:100%;height:48px;border:0;background:none;outline:0;font-size:18px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
 .box input::-webkit-date-and-time-value{text-align:left}
+.box input::placeholder{color:var(--ink2);opacity:.75}
 .box i{font-style:normal;color:var(--ink2)}
 .big input{font:700 30px var(--dial);height:58px;letter-spacing:.04em}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -135,6 +136,7 @@ dialog::backdrop{background:rgba(5,8,10,.55)}
 .paints label{display:grid;justify-items:center;gap:4px;font-size:14px;color:var(--ink2)}
 .paints input{-webkit-appearance:none;appearance:none;width:46px;height:46px;margin:0;border-radius:50%;background:var(--c);border:4px solid var(--sheet);box-shadow:0 0 0 1px var(--line)}
 .paints input:checked{box-shadow:0 0 0 3px var(--ink)}
+.rows+.plain{margin-top:14px}
 .plain{display:block;width:100%;min-height:50px;margin:8px 0;border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:600}
 .sec{font-size:17px;margin:22px 0 4px}
 .toast{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:420px;margin:0 auto;
@@ -169,6 +171,7 @@ dialog::backdrop{background:rgba(5,8,10,.55)}
     <h2>Fills</h2>
     <p class="sub n" id="histSub"></p>
     <ul class="rows" id="hist"></ul>
+    <button class="plain" id="more" hidden></button>
   </section>
 </main>
 
@@ -188,6 +191,7 @@ dialog::backdrop{background:rgba(5,8,10,.55)}
     <label class="sw"><span>Filled to the top<small>Mileage is measured from one full tank to the next.</small></span><input id="iFull" type="checkbox" role="switch"></label>
     <label class="sw" id="missRow"><span>I skipped logging a fill before this<small>Starts a fresh measurement so the figure stays right.</small></span><input id="iMiss" type="checkbox" role="switch"></label>
     <label class="f" style="margin-top:8px"><span>Date</span><span class="box"><input id="iDate" type="date"></span></label>
+    <label class="f"><span>Note (optional)</span><span class="box"><input id="iNote" type="text" maxlength="60" autocomplete="off" placeholder="Power petrol, pump name"></span></label>
     <button class="del" id="delFill" hidden>Delete fill</button>
   </div>
   <div class="dfoot"><button class="go" id="saveFill">Save fill</button></div>
@@ -231,6 +235,7 @@ dialog::backdrop{background:rgba(5,8,10,.55)}
     <input type="file" id="bkFile" accept=".json,application/json" hidden>
     <h3 class="sec">Offline use</h3>
     <p class="sub" id="offl">Checking…</p>
+    <p class="sub" style="margin-top:14px">App version 2</p>
   </div>
   <div class="dfoot"><button class="go" id="saveSet">Save settings</button></div>
 </dialog>
@@ -251,10 +256,10 @@ function read(k,d){try{var r=localStorage.getItem(k);return r?JSON.parse(r):d}ca
 function write(k,v){if(!canSave)return false;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function clean(e){
   if(!e||typeof e!=="object")return null;
-  var o=+e.odo,l=+e.litres,a=+e.amount,d=String(e.date||"");
-  if(!isFinite(o)||o<0||!isFinite(l)||l<=0||!isFinite(a)||a<0||!/^\d{4}-\d\d-\d\d$/.test(d))return null;
+  var o=+e.odo,l=+e.litres,a=e.amount==null||e.amount===""?null:+e.amount,d=String(e.date||"");
+  if(!isFinite(o)||o<0||!isFinite(l)||l<=0||(a!==null&&(!isFinite(a)||a<0))||!/^\d{4}-\d\d-\d\d$/.test(d))return null;
   var id=String(e.id==null?"":e.id).replace(/[^\w.-]/g,"")||newId();
-  return {id:id,date:d,odo:o,litres:l,amount:a,full:e.full!==false,missed:e.missed===true};
+  return {id:id,date:d,odo:o,litres:l,amount:a,full:e.full!==false,missed:e.missed===true,note:typeof e.note==="string"?e.note.trim().slice(0,60):""};
 }
 function newId(){return Date.now()+"_"+Math.random().toString(36).slice(2,8)}
 var fills=(read(KEY,[])||[]).map(clean).filter(Boolean);
@@ -279,14 +284,16 @@ var tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on")
 /* ---------- the maths ----------
    Measured mileage = km between two full tanks / every litre added after the first one.
    Part fills in between are added up, never read on their own. */
+function mean(g){var d=0,l=0;g.forEach(function(x){d+=x.dist;l+=x.litres});return d/l}
 function analyse(list){
   var s=list.slice().sort(function(a,b){return a.odo-b.odo||(a.date<b.date?-1:a.date>b.date?1:0)});
   var rows=[],segs=[],anchor=-1,acc=0,amt=0,i,e,r;
+  function pay(t,x){return t===null||x===null?null:t+x}
   for(i=0;i<s.length;i++){
     e=s[i];r={e:e,kind:"part",kmpl:null};rows.push(r);
     if(e.missed)anchor=-1;
     if(anchor<0){if(e.full){anchor=i;acc=0;amt=0;r.kind="start"}continue}
-    acc+=e.litres;amt+=e.amount;
+    acc+=e.litres;amt=pay(amt,e.amount);
     if(e.full){
       var dist=e.odo-s[anchor].odo;
       if(dist>0){r.kind="tank";r.kmpl=dist/acc;segs.push({kmpl:r.kmpl,dist:dist,litres:acc,amount:amt,date:e.date})}
@@ -294,27 +301,28 @@ function analyse(list){
       anchor=i;acc=0;amt=0;
     }
   }
-  var D=0,L=0,A=0;segs.forEach(function(g){D+=g.dist;L+=g.litres;A+=g.amount});
+  var D=0,L=0,A=0,DA=0;segs.forEach(function(g){D+=g.dist;L+=g.litres;if(g.amount!==null){A+=g.amount;DA+=g.dist}});
   var out={rows:rows,segs:segs,avg:null,est:false,perKm:null,last:s[s.length-1]||null,refill:null};
-  if(D>0){out.avg=D/L;out.perKm=A/D}
+  if(D>0){out.avg=D/L;if(DA>0)out.perKm=A/DA}
   else{ /* no two full tanks yet: estimate from the latest unbroken run of fills */
     var st=0;for(i=0;i<s.length;i++)if(s[i].missed)st=i;
     var run=s.slice(st);
     if(run.length>=3){
       D=run[run.length-1].odo-run[0].odo;L=0;A=0;
-      for(i=0;i<run.length-1;i++){L+=run[i].litres;A+=run[i].amount}
-      if(D>0){out.avg=D/L;out.perKm=A/D;out.est=true}
+      for(i=0;i<run.length-1;i++){L+=run[i].litres;A=pay(A,run[i].amount)}
+      if(D>0){out.avg=D/L;out.perKm=A===null?null:A/D;out.est=true}
     }
   }
-  if(out.avg){ /* follow the tank level forward from the last full tank */
+  out.now=segs.length?mean(segs.slice(-10)):out.avg;
+  if(out.avg){ /* follow the tank level forward from the last full tank, at the recent rate */
     var lvl=null;
     for(i=0;i<s.length;i++){
       e=s[i];
       if(e.missed)lvl=null;
-      if(lvl!==null)lvl=Math.max(0,lvl-(e.odo-s[i-1].odo)/out.avg);
+      if(lvl!==null)lvl=Math.max(0,lvl-(e.odo-s[i-1].odo)/out.now);
       if(e.full)lvl=set.tank;else if(lvl!==null)lvl=Math.min(set.tank,lvl+e.litres);
     }
-    if(lvl!==null)out.refill=Math.floor((out.last.odo+Math.max(0,lvl-set.reserve)*out.avg)/10)*10;
+    if(lvl!==null)out.refill=Math.floor((out.last.odo+Math.max(0,lvl-set.reserve)*out.now)/10)*10;
   }
   return out;
 }
@@ -350,7 +358,7 @@ function service(last){
 }
 
 /* ---------- render ---------- */
-var A;
+var A,all=false,FEW=8;
 function render(){
   A=analyse(fills);
   document.body.dataset.paint=set.paint;
@@ -380,15 +388,15 @@ function render(){
     if(n){
       var g=A.segs[n-1],t=g.kmpl.toFixed(1)+" km/L";
       if(n>=3){
-        var d=0,l=0;A.segs.slice(0,-1).forEach(function(x){d+=x.dist;l+=x.litres});
-        var pc=Math.round((g.kmpl/(d/l)-1)*100);
+        var pc=Math.round((g.kmpl/mean(A.segs.slice(0,-1).slice(-10))-1)*100);
         t+=Math.abs(pc)<2?", your usual":", "+Math.abs(pc)+"% "+(pc>0?"above":"below")+" usual";
         if(pc<=-12){$("note").textContent="Your last tank was well below usual. Tyre pressure is the first thing to check.";$("note").hidden=false}
       }
       f+=row("Last tank",t);
+      if(n>=15)f+=row("Last 10 tanks",A.now.toFixed(1)+" km/L");
     }
     if(A.perKm)f+=row("Petrol cost","₹"+A.perKm.toFixed(2)+" per km");
-    var mo=today().slice(0,7),sp=0;fills.forEach(function(e){if(e.date.slice(0,7)===mo)sp+=e.amount});
+    var mo=today().slice(0,7),sp=0;fills.forEach(function(e){if(e.date.slice(0,7)===mo)sp+=e.amount||0});
     f+=row("Spent this month","₹"+fmt(sp));
     var sv=service(A.last);
     f+=row("Next service",sv?sv.text:"Set a reminder",sv&&sv.late?"late":"","svcRow");
@@ -400,12 +408,13 @@ function render(){
 
   $("histSec").hidden=!A.last;
   if(A.last){
-    var tot=0;fills.forEach(function(e){tot+=e.amount});
+    var tot=0,un=0;fills.forEach(function(e){if(e.amount===null)un++;else tot+=e.amount});
     var span=A.last.odo-A.rows[0].e.odo;
-    $("histSub").textContent=fills.length+(fills.length===1?" fill, ₹":" fills, ₹")+fmt(tot)+(span>0?" over "+km(span):"");
-    $("hist").innerHTML=A.rows.slice().reverse().map(function(r){
-      var e=r.e,right=r.kind==="tank"?"<b>"+r.kmpl.toFixed(1)+"</b>km/L":r.kind==="start"?"Starting<br>point":"Part fill";
-      return '<li><button class="fill n" data-id="'+esc(e.id)+'"><span class="d">'+day(e.date,1)+", "+km(e.odo)+'</span><span class="m">'+fmt(e.litres,2)+" L for ₹"+fmt(e.amount,e.amount%1?2:0)+", ₹"+fmt(e.amount/e.litres,2)+'/L</span><span class="r">'+right+"</span></button></li>";
+    $("histSub").textContent=fills.length+(fills.length===1?" fill":" fills")+(span>0?" over "+km(span):"")+", ₹"+fmt(tot)+(un?" ("+un+" without an amount)":"");
+    var many=A.rows.length>FEW+2;$("more").hidden=!many;$("more").textContent=all?"Show fewer":"Show all "+A.rows.length+" fills";
+    $("hist").innerHTML=A.rows.slice(many&&!all?-FEW:0).reverse().map(function(r){
+      var e=r.e,right=r.kind==="tank"?"<b>"+r.kmpl.toFixed(1)+"</b>km/L":r.kind==="start"?(e.missed?"Not<br>measured":"Starting<br>point"):"Part fill";
+      return '<li><button class="fill n" data-id="'+esc(e.id)+'"><span class="d">'+day(e.date,1)+", "+km(e.odo)+'</span><span class="m">'+fmt(e.litres,2)+(e.amount===null?" L, amount not noted":" L for ₹"+fmt(e.amount,e.amount%1?2:0)+", ₹"+fmt(e.amount/e.litres,2)+"/L")+(e.note?"<br>"+esc(e.note):"")+'</span><span class="r">'+right+"</span></button></li>";
     }).join("");
   }
 }
@@ -455,8 +464,8 @@ function openFill(e){
   $("fillT").textContent=e?"Edit fill":"Add fill";
   $("odoLbl").textContent=!e&&last?"Odometer reading (last was "+km(last.odo)+")":"Odometer reading";
   $("iDate").value=e?e.date:today();$("iDate").max=today();
-  $("iOdo").value=e?e.odo:"";$("iAmt").value=e?e.amount:"";$("iLit").value=e?e.litres:"";
-  $("iPrice").value=e?(e.amount/e.litres).toFixed(2):last&&last.amount>0?(last.amount/last.litres).toFixed(2):"";
+  $("iOdo").value=e?e.odo:"";$("iAmt").value=e&&e.amount!==null?e.amount:"";$("iNote").value=e?e.note:"";$("iLit").value=e?e.litres:"";
+  $("iPrice").value=e?(e.amount===null?"":(e.amount/e.litres).toFixed(2)):last&&last.amount>0?(last.amount/last.litres).toFixed(2):"";
   $("iFull").checked=e?e.full:last?last.full:true;
   $("iMiss").checked=e?e.missed:false;$("missRow").hidden=!e&&!last;
   $("delFill").hidden=!e;$("delFill").textContent="Delete fill";
@@ -478,12 +487,12 @@ function link(k){
 Object.keys(F).forEach(function(k){$(F[k]).addEventListener("input",function(){link(k)})});
 ["iOdo","iDate"].forEach(function(i){$(i).addEventListener("input",check)});
 ["iFull","iMiss"].forEach(function(i){$(i).addEventListener("change",check)});
-function draft(){return {id:editing?editing.id:"draft",date:$("iDate").value,odo:num($("iOdo").value),litres:num($("iLit").value),amount:num($("iAmt").value),full:$("iFull").checked,missed:$("iMiss").checked}}
+function draft(){return {id:editing?editing.id:"draft",date:$("iDate").value,odo:num($("iOdo").value),litres:num($("iLit").value),amount:$("iAmt").value.trim()===""?null:num($("iAmt").value),note:$("iNote").value.trim(),full:$("iFull").checked,missed:$("iMiss").checked}}
 function others(){return editing?fills.filter(function(x){return x.id!==editing.id}):fills}
 function problem(d){
   if(!(d.odo>=0))return "Enter the km reading from the dash.";
   if(!(d.litres>0))return "Enter the litres, or the amount and price per litre.";
-  if(!(d.amount>=0))return "Enter the amount you paid.";
+  if(d.amount!==null&&!(d.amount>=0))return "Check the amount you paid.";
   if(!d.date)return "Pick the date.";
   if(d.date>today())return "That date is in the future.";
   var lo=null,hi=null,same=null;
@@ -496,7 +505,7 @@ function problem(d){
 function say(m,bad){$("live").textContent=m;$("live").className="live n"+(bad?" bad":"")}
 function check(){
   var d=draft();
-  if(!(d.odo>=0)||!(d.litres>0)||!(d.amount>=0)||!d.date)return say("");
+  if(!(d.odo>=0)||!(d.litres>0)||(d.amount!==null&&!(d.amount>=0))||!d.date)return say("");
   var p=problem(d);if(p)return say(p,true);
   if(d.litres>set.tank+.5)return say("That's more than the "+set.tank+" L tank holds. Check the litres.",true);
   var r=analyse(others().concat(d)).rows.find(function(x){return x.e===d});
@@ -518,6 +527,7 @@ $("delFill").onclick=function(){
   if(!armed){armed=1;this.textContent="Tap again to delete this fill";return}
   fills=others();write(KEY,fills);render();$("dFill").close();toast("Fill deleted");
 };
+$("more").onclick=function(){all=!all;render();if(!all)$("histSec").scrollIntoView()};
 $("add").onclick=function(){openFill()};
 $("hist").addEventListener("click",function(ev){var b=ev.target.closest(".fill");if(b){var e=fills.find(function(x){return x.id===b.dataset.id});if(e)openFill(e)}});
 
@@ -558,19 +568,19 @@ function give(name,type,text){
 }
 $("bkSave").onclick=function(){
   if(!fills.length)return toast("No fills to back up yet");
-  var body=JSON.stringify({app:"activa-mileage",version:1,saved:today(),settings:set,entries:fills},null,1);
+  var body=JSON.stringify({app:"activa-mileage",version:2,saved:today(),settings:set,fills:fills},null,1);
   give("activa-backup-"+today()+".json","application/json",body).then(function(ok){if(ok){set.lastBackup=today();write(SKEY,set);bk();toast("Backup saved")}});
 };
 $("csv").onclick=function(){
   if(!fills.length)return toast("No fills to export yet");
-  var t="Date,Odometer km,Litres,Amount INR,Price per litre,Filled to top,km per litre\r\n"+A.rows.map(function(r){var e=r.e;return [e.date,e.odo,e.litres,e.amount,(e.amount/e.litres).toFixed(2),e.full?"Yes":"No",r.kmpl?r.kmpl.toFixed(1):""].join(",")}).join("\r\n");
+  var t="Date,Odometer km,Litres,Amount INR,Price per litre,Filled to top,km per litre,Note\r\n"+A.rows.map(function(r){var e=r.e;return [e.date,e.odo,e.litres,e.amount===null?"":e.amount,e.amount===null?"":(e.amount/e.litres).toFixed(2),e.full?"Yes":"No",r.kmpl?r.kmpl.toFixed(1):"",e.note?'"'+e.note.replace(/"/g,'""')+'"':""].join(",")}).join("\r\n");
   give("activa-fills-"+today()+".csv","text/csv",t);
 };
 $("bkLoad").onclick=function(){$("bkFile").value="";$("bkFile").click()};
 $("bkFile").onchange=function(){
   var f=this.files[0];if(!f)return;
   f.text().then(function(t){
-    var j=JSON.parse(t),raw=Array.isArray(j)?j:j.entries;if(!Array.isArray(raw))throw 0;
+    var j=JSON.parse(t),raw=Array.isArray(j)?j:j.fills||j.entries;if(!Array.isArray(raw))throw 0;
     var inc=raw.map(clean).filter(Boolean),n=0;if(!inc.length)throw 0;
     var first=!fills.length;
     inc.forEach(function(e){if(!fills.some(function(x){return x.id===e.id||x.odo===e.odo})){fills.push(e);n++}});

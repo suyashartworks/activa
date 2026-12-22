@@ -1,0 +1,577 @@
+{
+ "app": "activa-mileage",
+ "version": 2,
+ "saved": "2026-12-22",
+ "fills": [
+  {
+   "id": "h01",
+   "date": "2025-11-23",
+   "odo": 36930,
+   "litres": 3.83,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h02",
+   "date": "2025-11-30",
+   "odo": 37072,
+   "litres": 3.38,
+   "amount": 408,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h03",
+   "date": "2025-12-07",
+   "odo": 37228,
+   "litres": 4.24,
+   "amount": 440,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h04",
+   "date": "2025-12-14",
+   "odo": 37389,
+   "litres": 4.39,
+   "amount": 440,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h05",
+   "date": "2025-12-21",
+   "odo": 37515,
+   "litres": 3.55,
+   "amount": null,
+   "full": false,
+   "missed": false,
+   "note": "Odometer not noted, reading estimated"
+  },
+  {
+   "id": "h06",
+   "date": "2025-12-28",
+   "odo": 37651,
+   "litres": 3.84,
+   "amount": 463,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h07",
+   "date": "2026-01-04",
+   "odo": 37772,
+   "litres": 3.49,
+   "amount": 421,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h08",
+   "date": "2026-01-11",
+   "odo": 37913,
+   "litres": 3.69,
+   "amount": 445,
+   "full": true,
+   "missed": false,
+   "note": "Litres worked out from the amount"
+  },
+  {
+   "id": "h09",
+   "date": "2026-01-18",
+   "odo": 38086,
+   "litres": 3.38,
+   "amount": 408,
+   "full": true,
+   "missed": true,
+   "note": "Looks like a fill before this is missing"
+  },
+  {
+   "id": "h10",
+   "date": "2026-01-25",
+   "odo": 38320,
+   "litres": 3.87,
+   "amount": 467,
+   "full": true,
+   "missed": true,
+   "note": "Looks like a fill before this is missing"
+  },
+  {
+   "id": "h11",
+   "date": "2026-02-01",
+   "odo": 38450,
+   "litres": 3.34,
+   "amount": 403,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h12",
+   "date": "2026-02-08",
+   "odo": 38597,
+   "litres": 3.61,
+   "amount": 436,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h13",
+   "date": "2026-02-15",
+   "odo": 38743,
+   "litres": 3.64,
+   "amount": 439,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h14",
+   "date": "2026-02-22",
+   "odo": 38915,
+   "litres": 4.31,
+   "amount": 447,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h15",
+   "date": "2026-03-01",
+   "odo": 39038,
+   "litres": 3.09,
+   "amount": 321,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h16",
+   "date": "2026-03-08",
+   "odo": 39164,
+   "litres": 3.53,
+   "amount": 426,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h17",
+   "date": "2026-03-15",
+   "odo": 39303,
+   "litres": 4.15,
+   "amount": 443,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h18",
+   "date": "2026-03-22",
+   "odo": 39433,
+   "litres": 3.62,
+   "amount": 376,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h19",
+   "date": "2026-03-29",
+   "odo": 39545,
+   "litres": 3.55,
+   "amount": 404,
+   "full": true,
+   "missed": false,
+   "note": "Power petrol"
+  },
+  {
+   "id": "h20",
+   "date": "2026-04-05",
+   "odo": 39653,
+   "litres": 3.8,
+   "amount": 399,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h21",
+   "date": "2026-04-12",
+   "odo": 39770,
+   "litres": 3.73,
+   "amount": 390,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h22",
+   "date": "2026-04-19",
+   "odo": 39886,
+   "litres": 3.45,
+   "amount": 360,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h23",
+   "date": "2026-04-26",
+   "odo": 40013,
+   "litres": 3.79,
+   "amount": 396,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h24",
+   "date": "2026-05-03",
+   "odo": 40105,
+   "litres": 3.24,
+   "amount": 337,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h25",
+   "date": "2026-05-10",
+   "odo": 40212,
+   "litres": 2.63,
+   "amount": 277,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h26",
+   "date": "2026-05-17",
+   "odo": 40317,
+   "litres": 3.1,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h27",
+   "date": "2026-05-24",
+   "odo": 40408,
+   "litres": 3.2,
+   "amount": 363,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h28",
+   "date": "2026-05-31",
+   "odo": 40482,
+   "litres": 2.82,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h29",
+   "date": "2026-06-07",
+   "odo": 40628,
+   "litres": 3.77,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h30",
+   "date": "2026-06-14",
+   "odo": 40751,
+   "litres": 3.66,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h31",
+   "date": "2026-06-21",
+   "odo": 40882,
+   "litres": 4.2,
+   "amount": null,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h32",
+   "date": "2026-06-28",
+   "odo": 41011,
+   "litres": 3.9,
+   "amount": 448,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h33",
+   "date": "2026-07-05",
+   "odo": 41131,
+   "litres": 3.64,
+   "amount": 387,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h34",
+   "date": "2026-07-12",
+   "odo": 41277,
+   "litres": 3.57,
+   "amount": 380,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h35",
+   "date": "2026-07-19",
+   "odo": 41431,
+   "litres": 4.98,
+   "amount": 554,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h36",
+   "date": "2026-07-26",
+   "odo": 41591,
+   "litres": 4.3,
+   "amount": 507,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h37",
+   "date": "2026-08-02",
+   "odo": 41866,
+   "litres": 4.61,
+   "amount": 480,
+   "full": true,
+   "missed": true,
+   "note": "IOC pump. Looks like a fill before this is missing"
+  },
+  {
+   "id": "h38",
+   "date": "2026-08-09",
+   "odo": 41991,
+   "litres": 3.81,
+   "amount": 448,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h39",
+   "date": "2026-08-16",
+   "odo": 42115,
+   "litres": 4.53,
+   "amount": 553,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h40",
+   "date": "2026-08-23",
+   "odo": 42252,
+   "litres": 4.38,
+   "amount": 552,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h41",
+   "date": "2026-08-30",
+   "odo": 42369,
+   "litres": 3.92,
+   "amount": 492,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h42",
+   "date": "2026-09-06",
+   "odo": 42485,
+   "litres": 4.47,
+   "amount": 573,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h43",
+   "date": "2026-09-13",
+   "odo": 42601,
+   "litres": 4.11,
+   "amount": 518,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h44",
+   "date": "2026-09-20",
+   "odo": 42723,
+   "litres": 4.41,
+   "amount": 556,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h45",
+   "date": "2026-09-27",
+   "odo": 42819,
+   "litres": 3.97,
+   "amount": 500,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h46",
+   "date": "2026-10-04",
+   "odo": 42919,
+   "litres": 3.42,
+   "amount": 463,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h47",
+   "date": "2026-10-11",
+   "odo": 43071,
+   "litres": 5.39,
+   "amount": 610,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h48",
+   "date": "2026-10-18",
+   "odo": 43178,
+   "litres": 3.49,
+   "amount": 438,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h49",
+   "date": "2026-10-25",
+   "odo": 43307,
+   "litres": 4.01,
+   "amount": 505,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h50",
+   "date": "2026-11-01",
+   "odo": 43430,
+   "litres": 3.01,
+   "amount": 363,
+   "full": true,
+   "missed": false,
+   "note": "Bought 4.01 L for ₹483, less 1 L"
+  },
+  {
+   "id": "h51",
+   "date": "2026-11-08",
+   "odo": 43534,
+   "litres": 4.06,
+   "amount": 453,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h52",
+   "date": "2026-11-15",
+   "odo": 43668,
+   "litres": 4.38,
+   "amount": 552,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h53",
+   "date": "2026-11-22",
+   "odo": 43874,
+   "litres": 4.32,
+   "amount": 545,
+   "full": true,
+   "missed": true,
+   "note": "Looks like a fill before this is missing"
+  },
+  {
+   "id": "h54",
+   "date": "2026-11-29",
+   "odo": 44003,
+   "litres": 4.11,
+   "amount": 559,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h55",
+   "date": "2026-12-06",
+   "odo": 44138,
+   "litres": 3.65,
+   "amount": 495,
+   "full": true,
+   "missed": false,
+   "note": "Power petrol"
+  },
+  {
+   "id": "h56",
+   "date": "2026-12-13",
+   "odo": 44258,
+   "litres": 3.86,
+   "amount": 486,
+   "full": true,
+   "missed": false,
+   "note": ""
+  },
+  {
+   "id": "h57",
+   "date": "2026-12-20",
+   "odo": 44389,
+   "litres": 3.83,
+   "amount": 443,
+   "full": true,
+   "missed": false,
+   "note": ""
+  }
+ ]
+}
